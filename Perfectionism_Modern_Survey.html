@@ -1,56 +1,215 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پرسشنامه فرسودگی تحصیلی</title>
 
-<!DOCTYPE html><html lang="fa" dir="rtl"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>پرسشنامه چندبعدی کمال گرایی</title>
 <style>
-body{font-family:tahoma;background:#f3f6fb;margin:0}
-.box{max-width:760px;margin:30px auto;background:#fff;border-radius:18px;padding:28px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.progress{height:8px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin-bottom:20px}
-.bar{height:100%;background:#4f46e5;width:0%}
-.btn{background:#4f46e5;color:#fff;border:none;padding:10px 18px;border-radius:10px;cursor:pointer}
-.option{display:block;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0;cursor:pointer}
-</style></head><body>
+body{
+  font-family:tahoma;
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+    linear-gradient(rgba(255,235,250,.85), rgba(245,235,255,.85)),
+    url("https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1200&q=80");
+  background-size:cover;
+  background-position:center;
+}
+
+.box{
+  width:90%;
+  max-width:750px;
+  background:rgba(255,255,255,0.92);
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 10px 30px rgba(0,0,0,.1);
+}
+
+.btn{
+  background:#b388ff;
+  color:#fff;
+  border:none;
+  padding:12px 18px;
+  border-radius:10px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+.option{
+  display:block;
+  margin:10px 0;
+  padding:10px;
+  border:1px solid #e0d4ff;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
 <div class="box">
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div id="app"></div>
+  <div id="app"></div>
 </div>
+
 <script>
-const questions=['نمیتوانم حتی یک اشتباه را در کارم تحمل کنم.', 'به چیزی کمتر از کامل و ایده\u200cآل بودم قانع نمیشوم.', 'هرچقدر کاری را خوب انجام داده باشم، بازم از عملکردم ناراضی هستم.', 'وقتی به هدف هایم میرسم باز هم احساس نارضایتی میکنم.', 'احساس میکنم همیشه در زندگی (شغل،تحصیل و غیره) باید موفق باشم.', 'اهداف و آرمان هایم بسیار عالی هستند.', 'هرچقدر کاری را درست انجام داده باشم باز هم حس میکنم کاملا درست انجام نداده\u200cام.', 'اگر حتی یک اشتباه در کارم باشد ناراحت و آشفته میشوم.', 'درمورد هرکار جزئی که انجام میدهم تردید میکنم.', 'احساس میکنم که خیلی کمال گرا هستم.', 'از بستگانم انتظار دارم که کامل و ایده آل باشند.', 'وقتی از کسی میخواهم کاری را انجام دهد انتظار دارم کامل و بدون نقص انجام دهد.', 'حوصله کسانی که برای بهتر شدن خودشان تلاشو پیشرفت میکنند را ندارم.', 'نمیتوانم اشتباه دیگران را تحمل کنم.', 'هیچوقت از عملکرد دیگران احساس رضایت نمیکنم.', 'انتظار دارم دیگران همواره منظم و دقیق باشند.', 'وقتی کسی کاری را نصفه نیمه انجام میدهد، احساس میکنم اصلا کاری انجام نداده است.', 'انتظار دارم دیگران به دنبال اهداف و آرمان های عالی باشند.', 'تصور میکنم دیگران بتوانند انتظارات من را براورده سازند.', 'نمیتوانم نسبت به کسانی که برای تحقق اهداف و آرمان های عالی تلاش نمیکنند ،احساس خوبی داشته باشم.', 'خانواده از من توقع دارند کامل و ایده\u200cآل باشم.', 'اطرافیانم انتظار دارند در همه کارها موفق باشم.', 'وقتی کاری را انجام میدهم احساس میکنم دیگرام با دید انتقادی آن را قضاوت خواهند کرد.', 'هرچقدر کاری را عالی و بی نقض انجام می\u200cدهم بازهم دیگران انتظار دارند که کامل تر انجام دهم.', 'احساس میکنم دیگران بیش از حد از من توقع دارند.', 'در کودکی هرگاه کاری را درست انجام نمیدادم سرزنش و تنبیه میشدم.', 'والدینم هیچ وقت اشتباهات من را نادیده نگرفتند.', 'والدینم از من میخواستند که در هرکاری و هرچیزی عالی باشم.', 'تصور میکنم هرگز نمیتوانم انتظارات و توقعات خانواده ام را براورده سازم.', 'اگر اشتباهی از من سر بزند دیگران با دیده تحقیر به من نگاه میکنند.'];
-const opts=['کاملاً موافق', 'موافق', 'نظری ندارم', 'مخالف', 'کاملاً مخالف'];
-let step=0,answers={};
+
+const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby9kjcA-k_lNqYOAxEVrm3mbfXfM6i_2pIA5NpanLUWpnZOzbWlji23zDU4c8k5-iFg/exec";
+
+/* ---------- INTRO ---------- */
+const introText = `
+پرسشنامه فرسودگی تحصیلی
+
+این پرسشنامه صرفاً برای اهداف پژوهشی است.
+پاسخ‌ها کاملاً محرمانه هستند.
+
+با تشکر از همکاری شما.
+`;
+
+/* ---------- QUESTIONS ---------- */
+const questions = [
+"احساس میکنم که به خاطر فعالیت های مربوط به تحصیل تهی شده‌ام.",
+"در پایان روز در دانشگاه احساس بی رمقی میکنم.",
+"وقتی صبح بیدار میشوم و مجبورم روز دیگری در دانشگاه سپری کنم احساس خستگی میکنم.",
+"با مطالعه یا حضور در کلاس به من فشار می‌آید.",
+"به خاطر انجام فعالیت های مربوط به تحصیل احساس فرسودگی میکنم.",
+"از زمان قبولی و ثبت نام در دانشگاه نسبت به دروسم کم علاقه شده‌ام.",
+"نسبت به دروسم شور و شوق کمتری دارم.",
+"نسبت به اهمیت دروسم تردید دارم.",
+"نسبت به کاربرد دروسم بیشتر بدگمان شده ام.",
+"به طور موثری میتوانم مشکلاتی را که در فعالیت های مربوط به تحصیلم بوجود می‌آید را حل کنم.",
+"معتقدم که مشارکت موثری در کلاس ها دارم.",
+"به عقیده خودم دانشجوی خوبی هستم.",
+"وقتی به اهداف تحصیلی ام می‌رسم احساس برانگیختگی میکنم.",
+"موارد جالب زیادی را در جریان تحصیل یاد گرفته‌ام.",
+"در طول کلاس اطمینان دارم که در انجام کارها مؤثر هستم."
+];
+
+/* ---------- OPTIONS ---------- */
+const options = [
+"هرگز",
+"خیلی",
+"نسبتا کم",
+"گاهی",
+"نسبتا زیاد",
+"بیشتر",
+"همیشه"
+];
+
+let step = -1;
+let answers = {};
+const app = document.getElementById("app");
 
 function render(){
- const app=document.getElementById('app');
- document.getElementById('bar').style.width=((step)/(questions.length+1))*100+'%';
- if(step===0){
- app.innerHTML=`<h1>پرسشنامه چندبعدی کمال گرایی</h1>
- <p>شرکت‌کننده گرامی، این پرسشنامه صرفاً در چارچوب یک پژوهش دانشگاهی تهیه شده است. تمامی اطلاعات و پاسخ‌های ارائه‌شده توسط شما کاملاً محرمانه تلقی شده و فقط برای اهداف علمی و پژوهشی مورد استفاده قرار خواهد گرفت.</p>
- <label>سن <input id="age" type="number"></label><br><br>
- <label><input type="radio" name="g" value="زن"> زن</label>
- <label><input type="radio" name="g" value="مرد"> مرد</label><br><br>
- <button class="btn" onclick="nextIntro()">شروع</button>`;
- return;
- }
- const q=questions[step-1];
- app.innerHTML=`<h3>سوال ${step} از $30</h3><p>${q}</p>`+
- opts.map(o=>`<label class="option"><input type="radio" name="ans" value="${o}"> ${o}</label>`).join('')
- +`<br><button class="btn" onclick="nextQ()">بعدی</button>`;
+
+  if(step === -1){
+    app.innerHTML = `
+      <p style="white-space:pre-line;line-height:2">${introText}</p>
+      <button class="btn" onclick="start()">شروع</button>
+    `;
+    return;
+  }
+
+  if(step === 0){
+    app.innerHTML = `
+      <h3>اطلاعات فردی</h3>
+
+      <label>سن:
+        <input id="age" type="number">
+      </label>
+
+      <br><br>
+
+      <label><input type="radio" name="g" value="زن"> زن</label>
+      <label><input type="radio" name="g" value="مرد"> مرد</label>
+
+      <br>
+      <button class="btn" onclick="startSurvey()">ادامه</button>
+    `;
+    return;
+  }
+
+  const q = questions[step-1];
+
+  app.innerHTML = `
+    <h3>سوال ${step} از ${questions.length}</h3>
+    <p>${q}</p>
+
+    ${options.map(o => `
+      <label class="option">
+        <input type="radio" name="ans" value="${o}">
+        ${o}
+      </label>
+    `).join('')}
+
+    <button class="btn" onclick="next()">بعدی</button>
+  `;
 }
-function nextIntro(){
- answers.age=document.getElementById('age').value;
- let g=document.querySelector('input[name=g]:checked');
- answers.gender=g?g.value:'';
- step=1; render();
+
+/* ---------- FLOW ---------- */
+function start(){
+  step = 0;
+  render();
 }
-function nextQ(){
- let a=document.querySelector('input[name=ans]:checked');
- if(!a) return alert('لطفا یک گزینه انتخاب کنید');
- answers['q'+step]=a.value;
- if(step<questions.length){step++;render();}
- else {
- document.getElementById('bar').style.width='100%';
- document.getElementById('app').innerHTML=`<h2>سپاسگزاریم</h2><p>از مشارکت شما در این پژوهش سپاسگزاریم. پاسخ شما با موفقیت ثبت شد.</p><pre>${JSON.stringify(answers,null,2)}</pre>`;
- }
+
+function startSurvey(){
+
+  const g = document.querySelector('input[name="g"]:checked');
+
+  if(!g){
+    alert("جنسیت را انتخاب کنید");
+    return;
+  }
+
+  answers.age = document.getElementById("age").value;
+  answers.gender = g.value;
+
+  step = 1;
+  render();
 }
+
+function next(){
+
+  const a = document.querySelector('input[name="ans"]:checked');
+
+  if(!a){
+    alert("یک گزینه انتخاب کنید");
+    return;
+  }
+
+  answers["q"+step] = a.value;
+
+  if(step < questions.length){
+    step++;
+    render();
+  }else{
+    finish();
+  }
+}
+
+function finish(){
+
+  fetch(GOOGLE_SCRIPT_URL, {
+    method:"POST",
+    body:JSON.stringify({
+      age:answers.age,
+      gender:answers.gender,
+      answers:questions.map((_,i)=>answers["q"+(i+1)])
+    })
+  });
+
+  app.innerHTML = `
+    <h2>🎉 پایان پرسشنامه</h2>
+    <p>پاسخ شما ثبت شد</p>
+  `;
+}
+
 render();
-</script></body></html>
+
+</script>
+</body>
+</html>
